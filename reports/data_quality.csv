@@ -1,0 +1,17 @@
+check,result,detail
+"one row per hour, in order",PASS,"46,081 rows"
+hours per delivery day (23/24/25),PASS,"5 days of 23h, 6 days of 25h"
+price_gbp_mwh within -600..6000,PASS,"0 outside; min -54.2, max 2000.0"
+demand_fc_mw within 8000..65000,PASS,"0 outside; min 12236.0, max 46742.0"
+wind_fc_mw within 0..40000,PASS,"0 outside; min 360.0, max 22534.0"
+temp_fc_c within -20..42,PASS,"0 outside; min -4.5, max 31.8"
+wind100_fc_kmh within 0..200,PASS,"0 outside; min 4.4, max 90.0"
+solar_fc_wm2 within 0..1100,PASS,"0 outside; min 0.0, max 887.0"
+demand_fc_published before cutoff,PASS,0 late; oldest version used was 10.2h old at cutoff
+wind_fc_published before cutoff,PASS,0 late; oldest version used was 2.0h old at cutoff
+price_gbp_mwh missing,WARN,24 hours (0.05%): 2026-12-12
+demand_fc_mw missing,WARN,"216 hours (0.47%): 2021-09-22, 2021-09-24, 2021-10-06, 2021-10-14, 2021-10-25, 2021-10-28, 2021-11-21, 2021-12-12"
+wind_fc_mw missing,PASS,0 hours (0.00%)
+temp_fc_c missing,PASS,0 hours (0.00%)
+wind100_fc_kmh missing,PASS,0 hours (0.00%)
+solar_fc_wm2 missing,PASS,0 hours (0.00%)

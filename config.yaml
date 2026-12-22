@@ -1,0 +1,63 @@
+# All project settings live here, so results can be reproduced.
+seed: 42
+
+market:
+  auction_close_local: "09:50"     # N2EX gate closure, UK time (for reference)
+  info_cutoff_local: "09:30"       # we only use data published by this time on the day before delivery
+
+dates:
+  first_delivery_day: "2021-09-21" # first full delivery day in the NESO price file
+  weather_first_delivery_day: "2024-03-08" # earlier archived weather forecasts are incomplete
+
+sources:
+  neso_api: "https://api.neso.energy/api/3/action"
+  price_resource_id: "4f27eea5-7038-4f73-9740-e3e4ad47c26a"
+  elexon_api: "https://data.elexon.co.uk/bmrs/api/v1"
+  weather_api: "https://previous-runs-api.open-meteo.com/v1/forecast"
+
+cleaning:
+  max_fill_hours: 2                # longest forecast gap we interpolate (prices are never filled)
+
+# Weather points: [name, latitude, longitude, weight]. Weights are our own rough
+# judgement, not official figures. They are rescaled to sum to 1.
+weather:
+  temp_fc_c:                       # big population centres (heating demand)
+    variable: temperature_2m
+    points:
+      - [London, 51.51, -0.13, 0.30]
+      - [Birmingham, 52.48, -1.90, 0.20]
+      - [Manchester, 53.48, -2.24, 0.20]
+      - [Leeds, 53.80, -1.55, 0.10]
+      - [Glasgow, 55.86, -4.25, 0.10]
+      - [Cardiff, 51.48, -3.18, 0.10]
+  wind100_fc_kmh:                  # main wind-farm areas
+    variable: wind_speed_100m
+    points:
+      - [Hornsea, 53.90, 1.80, 1]
+      - [East Anglia offshore, 52.30, 2.50, 1]
+      - [Moray Firth, 58.10, -2.80, 1]
+      - [South Scotland, 55.50, -3.80, 1]
+      - [Irish Sea, 54.00, -3.50, 1]
+  solar_fc_wm2:                    # main solar-farm areas
+    variable: shortwave_radiation
+    points:
+      - [South West, 50.90, -3.50, 1]
+      - [Kent, 51.20, 0.50, 1]
+      - [East Anglia, 52.40, 0.50, 1]
+      - [Midlands, 52.30, -1.50, 1]
+
+evaluation:                        # fixed dates, so results do not move when new data arrives
+  test_first_day: "2025-12-24"     # 365 delivery days: every season once
+  test_last_day: "2026-12-23"
+  mase_scale_days: 365             # MASE divides by the naive error over this many days BEFORE the test
+
+# Chosen on the validation year (see reports/lightgbm_tuning.csv), before seeing the test year.
+# Bigger models and weather scored slightly better there. We kept the small model because it
+# is easier to explain, and we report the weather version separately.
+lightgbm:
+  train_days: 730                  # learn from the last two years
+  refit_every: 1                   # retrain every day
+  params:
+    n_estimators: 300              # number of trees
+    learning_rate: 0.05            # how much of the error each tree corrects
+    num_leaves: 15                 # how detailed each tree can be
