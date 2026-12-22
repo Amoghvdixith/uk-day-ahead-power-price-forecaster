@@ -15,6 +15,10 @@ Test: 24 December 2025 to 23 December 2026, 8,736 hours, retrained every day.
 
 ![Average error by month](reports/error_by_month.png)
 
+## App preview
+
+![Streamlit forecast app](docs/app_screenshot.png)
+
 ## Run it on Windows
 
 1. Install [Python 3.14](https://www.python.org/downloads/).
