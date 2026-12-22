@@ -10,5 +10,5 @@ if not exist "%PY%" (
 )
 echo Starting the page. Your browser will open in a few seconds.
 echo Keep this window open while you use it. Close it to stop.
-"%PY%" -m streamlit run app/page.py
+"%PY%" -m streamlit run app/page.py --server.address localhost
 pause

@@ -4,6 +4,3 @@ gatherUsageStats = false
 [theme]
 base = "light"
 primaryColor = "#257de0"
-
-[server]
-address = "localhost"   # only this PC can open the page
